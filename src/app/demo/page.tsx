@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { LeadForm } from "@/components/lead-form";
+export const metadata:Metadata={title:"Réserver une démonstration"};
+export default function Demo(){return <><section className="page-hero"><div className="container"><span className="kicker">Démonstration personnalisée</span><h1 style={{fontSize:47}}>Voyons ce qu'Ediflow Pro peut apporter à votre école.</h1><p>Présentez-nous votre établissement. Nous pourrons organiser un échange adapté à vos besoins.</p></div></section><section className="section section-soft"><div className="container"><LeadForm mode="demo"/></div></section></>}
