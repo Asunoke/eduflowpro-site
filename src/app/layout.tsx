@@ -38,6 +38,11 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
   },
+  icons: {
+    icon: [{ url: "/eduflow-pro-logo.svg", type: "image/svg+xml" }],
+    shortcut: "/eduflow-pro-logo.svg",
+    apple: "/eduflow-pro-logo.svg",
+  },
   twitter: {
     card: "summary_large_image",
     title: "Eduflow Pro | Logiciel de gestion scolaire",
