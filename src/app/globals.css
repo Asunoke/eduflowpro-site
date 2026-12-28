@@ -210,3 +210,6 @@ h2{font-weight:750;letter-spacing:-1.7px}
 .faq-item>p{margin:0 0 21px 38px;max-width:720px;color:#718196;font-size:13px;line-height:1.85}
 @media(max-width:850px){.about-intro{grid-template-columns:1fr;gap:10px}}
 @media(max-width:620px){.about-intro{gap:5px}.faq-item{padding-inline:15px}.faq-item summary{font-size:12px;gap:10px;padding:17px 0}.faq-item>p{margin-left:32px;font-size:12px}.about-product-mark{min-height:220px}}
+
+.page-hero h1{font-size:clamp(32px,5.2vw,49px)!important;letter-spacing:-2px;line-height:1.08;font-weight:760}
+@media(max-width:620px){.page-hero{padding:52px 0 40px}.page-hero h1{font-size:clamp(32px,9vw,42px)!important;letter-spacing:-1.7px}.page-hero p{font-size:13px;padding-inline:4px}}
