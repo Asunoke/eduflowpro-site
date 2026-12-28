@@ -1,14 +1,90 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Sparkles, Clock3, Users, Wallet, FileText, CalendarDays, ChartNoAxesCombined, Smartphone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Sparkles, Users, Wallet, FileText, CalendarDays, ChartNoAxesCombined, Smartphone, BookOpen, ClipboardList, Receipt, GraduationCap } from "lucide-react";
 import { DashboardPreview } from "@/components/dashboard-preview";
 import { ProductShot } from "@/components/product-shot";
 
-const features=[{icon:Users,title:"Gestion des élèves",desc:"Centralisez inscriptions, dossiers, classes, parents et parcours scolaires dans un espace unique."},{icon:Wallet,title:"Finances & paiements",desc:"Suivez les frais de scolarité, factures, encaissements, dépenses et situations financières."},{icon:ChartNoAxesCombined,title:"Notes & bulletins",desc:"Organisez les évaluations, calculez les résultats et préparez les bulletins scolaires."},{icon:CalendarDays,title:"Planning scolaire",desc:"Coordonnez emplois du temps, matières, salles et calendrier de votre établissement."},{icon:FileText,title:"Documents & rapports",desc:"Générez les documents administratifs et gardez les informations importantes à portée de main."},{icon:ShieldCheck,title:"Contrôle & suivi",desc:"Gérez les accès et gardez une meilleure visibilité sur les activités de votre établissement."}];
-export default function Home(){return <>
- <section className="hero"><div className="container hero-grid"><div><span className="eyebrow"><i className="dot"/> La gestion scolaire nouvelle génération</span><h1>Votre école mérite une gestion <span className="gradient-text">plus simple.</span></h1><p className="lead">Élèves, enseignants, finances, notes et documents : pilotez votre établissement depuis une seule plateforme, claire et complète.</p><div className="hero-actions"><Link href="/demo" className="btn btn-primary">Réserver une démonstration <ArrowUpRight size={16}/></Link><Link href="/fonctionnalites" className="btn btn-outline">Explorer la plateforme</Link></div><div className="trust-line"><ShieldCheck size={16} color="#159b80"/> Pensé pour les réalités des établissements scolaires.</div></div><DashboardPreview/></div></section>
- <section className="section"><div className="container"><div className="section-head"><span className="kicker">Une plateforme complète</span><h2>Tout votre établissement. Un seul espace.</h2><p>Libérez-vous des fichiers dispersés et des tâches répétitives. Ediflow Pro rassemble les opérations scolaires dans un environnement cohérent.</p></div><div className="features-grid">{features.map(f=><article className="feature-card" key={f.title}><div className="feature-icon"><f.icon size={20}/></div><h3>{f.title}</h3><p>{f.desc}</p></article>)}</div></div></section>
- <section className="section section-soft"><div className="container split"><div><span className="kicker">Une meilleure visibilité</span><h2>Décidez avec une vision claire de votre école.</h2><p className="muted">Retrouvez les indicateurs importants, identifiez rapidement les points à suivre et consacrez davantage de temps à la réussite des élèves.</p><div className="check-list">{["Un aperçu des effectifs et des classes","Un suivi des recettes et des paiements","Des informations accessibles aux équipes autorisées","Des opérations administratives mieux organisées"].map(t=><div className="check-item" key={t}><span className="check-icon"><Check size={13}/></span>{t}</div>)}</div><Link href="/fonctionnalites" className="btn btn-soft" style={{marginTop:28}}>Voir toutes les fonctionnalités <ArrowRight size={15}/></Link></div><ProductShot title="Vue d'ensemble de l'établissement"/></div></section>
- <section className="section"><div className="container"><div className="section-head"><span className="kicker">Simple à découvrir</span><h2>Découvrez Ediflow Pro en situation réelle.</h2><p>Chaque établissement a ses habitudes. Une démonstration permet de parcourir les modules et de répondre à vos questions.</p></div><div className="split"><ProductShot title="Suivi des dossiers scolaires" subtitle="Exemple de vue de gestion"/><div><div className="feature-icon"><Sparkles size={20}/></div><h2 style={{fontSize:32}}>Voyez comment la plateforme s'adapte à votre organisation.</h2><div className="check-list"><div className="check-item"><span className="check-icon"><Clock3 size={13}/></span>Une présentation guidée par notre équipe</div><div className="check-item"><span className="check-icon"><Smartphone size={13}/></span>Un aperçu des usages au quotidien</div><div className="check-item"><span className="check-icon"><ShieldCheck size={13}/></span>Des réponses sur le déploiement et l'accompagnement</div></div><Link href="/demo" className="btn btn-primary" style={{marginTop:28}}>Planifier ma démo <ArrowUpRight size={15}/></Link></div></div></div></section>
- <section className="section section-soft"><div className="container"><div className="section-head"><span className="kicker">Offres & accompagnement</span><h2>Une formule adaptée à votre établissement.</h2><p>Choisissez le niveau d'accompagnement correspondant à vos besoins. Les propositions ci-dessous restent à valider commercialement.</p></div><div className="pricing-grid">{[{n:"Starter",d:"Pour démarrer avec l'essentiel",p:"Sur devis",items:["Gestion des élèves et classes","Suivi administratif","Tableau de bord essentiel","Accompagnement au démarrage"]},{n:"Professional",d:"Pour piloter l'ensemble de l'école",p:"Sur devis",items:["Tous les modules scolaires","Finances et paiements","Notes, bulletins et documents","Support prioritaire"],popular:true},{n:"Enterprise",d:"Pour les structures multi-sites",p:"Sur devis",items:["Configuration avancée","Accompagnement personnalisé","Déploiement multi-établissements","Support dédié"]}].map(x=><div className={"price-card"+(x.popular?" popular":"")} key={x.n}>{x.popular&&<span className="popular-tag">LE PLUS COMPLET</span>}<div className="price-name">{x.n}</div><p className="price-desc">{x.d}</p><div className="price-amount" style={{fontSize:27}}>{x.p}</div><div className="price-note">Tarification à confirmer selon vos besoins</div><ul className="price-list">{x.items.map(i=><li key={i}><Check size={14}/>{i}</li>)}</ul><Link href="/tarifs" className={x.popular?"btn btn-primary":"btn btn-outline"} style={{width:"100%"}}>Découvrir l'offre <ArrowRight size={14}/></Link></div>)}</div></div></section>
- <section className="section"><div className="container"><div className="cta-band"><div><h2>Prêt à découvrir une autre façon de gérer votre école ?</h2><p>Parlons de vos besoins et parcourons Ediflow Pro ensemble.</p></div><Link href="/demo" className="btn">Réserver une démo <ArrowUpRight size={15}/></Link></div></div></section>
- </>}
+export const metadata = {
+  title: "Logiciel de gestion scolaire pour écoles au Mali et en Afrique",
+  description: "Eduflow Pro centralise les élèves, familles, enseignants, frais scolaires, paiements, notes, bulletins, documents et opérations administratives de votre établissement.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Eduflow Pro — Le pilotage scolaire, plus clair",
+    description: "Un logiciel de gestion scolaire pour organiser les équipes, les finances et la vie pédagogique de votre établissement.",
+    type: "website",
+  },
+};
+
+const features = [
+  { icon: Users, title: "Élèves, familles & classes", desc: "Centralisez les inscriptions, dossiers élèves, responsables, classes et informations administratives." },
+  { icon: Wallet, title: "Facturation & paiements", desc: "Suivez les frais de scolarité, factures, règlements, reçus, réductions et journaux de paiement." },
+  { icon: BookOpen, title: "Notes & bulletins", desc: "Organisez les évaluations, matières, coefficients, résultats et éditions de bulletins." },
+  { icon: CalendarDays, title: "Vie scolaire & planning", desc: "Coordonnez les enseignants, emplois du temps, calendrier et activités de l'établissement." },
+  { icon: FileText, title: "Documents & impressions", desc: "Préparez les documents scolaires, utilisez des modèles et exportez les informations utiles." },
+  { icon: ShieldCheck, title: "Administration & accès", desc: "Organisez les comptes, rôles, autorisations, paramètres et opérations de suivi." },
+  { icon: Receipt, title: "Dépenses & suivi financier", desc: "Structurez les dépenses et consultez les informations financières de l'établissement." },
+  { icon: ClipboardList, title: "Personnel & rémunérations", desc: "Gérez les informations du personnel et les opérations de paie selon votre configuration." },
+  { icon: ChartNoAxesCombined, title: "Tableaux de bord", desc: "Retrouvez les informations clés de gestion dans des vues pensées pour les responsables." },
+];
+
+const audiences = [
+  ["Direction", "Une vision d'ensemble pour suivre l'activité et prendre des décisions."],
+  ["Administration", "Des dossiers centralisés et des opérations quotidiennes mieux organisées."],
+  ["Comptabilité", "Un suivi plus lisible des factures, règlements, reçus et dépenses."],
+  ["Équipe pédagogique", "Les informations scolaires et les résultats accessibles selon les droits attribués."],
+];
+
+export default function Home() {
+  return <>
+    <section className="hero">
+      <div className="container hero-grid">
+        <div>
+          <span className="eyebrow"><i className="dot"/> Le logiciel de gestion scolaire</span>
+          <h1>Pilotez votre établissement avec <span className="gradient-text">plus de clarté.</span></h1>
+          <p className="lead">Eduflow Pro réunit la gestion des élèves, des équipes, des finances et de la vie pédagogique dans un seul environnement de travail.</p>
+          <div className="hero-actions">
+            <Link href="/demo" className="btn btn-primary">Demander une démonstration <ArrowUpRight size={16}/></Link>
+            <Link href="/fonctionnalites" className="btn btn-outline">Explorer les fonctionnalités</Link>
+          </div>
+          <div className="trust-line"><ShieldCheck size={16} color="#159b80"/> Conçu pour les réalités des établissements scolaires.</div>
+        </div>
+        <DashboardPreview/>
+      </div>
+    </section>
+
+    <section className="proof-strip"><div className="container proof-inner"><span>UNE PLATEFORME</span><b>Administrative</b><i/><b>Financière</b><i/><b>Pédagogique</b><i/><b>Collaborative</b></div></section>
+
+    <section className="section">
+      <div className="container">
+        <div className="section-head"><span className="kicker">Un environnement unifié</span><h2>Les opérations de votre école, au même endroit.</h2><p>Moins de dispersion entre les fichiers et les outils. Une organisation plus cohérente pour les équipes qui font fonctionner l'établissement.</p></div>
+        <div className="features-grid">{features.map(f=><article className="feature-card" key={f.title}><div className="feature-icon"><f.icon size={20}/></div><h3>{f.title}</h3><p>{f.desc}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section className="section section-soft"><div className="container split">
+      <div><span className="kicker">Pilotage & visibilité</span><h2>Une lecture plus claire de votre établissement.</h2><p className="muted">Les responsables peuvent retrouver les informations de gestion dans des vues structurées, sans multiplier les fichiers et les ressaisies.</p>
+        <div className="check-list">{["Suivre les effectifs et les dossiers scolaires","Consulter les factures et les paiements enregistrés","Repérer les opérations qui nécessitent un suivi","Adapter les accès aux responsabilités de chaque utilisateur"].map(t=><div className="check-item" key={t}><span className="check-icon"><Check size={13}/></span>{t}</div>)}</div>
+        <Link href="/fonctionnalites" className="btn btn-soft" style={{marginTop:28}}>Découvrir les modules <ArrowRight size={15}/></Link>
+      </div>
+      <ProductShot title="Vue de gestion" subtitle="Illustration de l'organisation des informations"/>
+    </div></section>
+
+    <section className="section"><div className="container">
+      <div className="section-head"><span className="kicker">Pour vos équipes</span><h2>Un outil pensé pour les responsabilités de chacun.</h2><p>Eduflow Pro accompagne les différents métiers de l'établissement, avec des accès organisés selon les rôles et les autorisations configurés.</p></div>
+      <div className="audience-grid">{audiences.map(([name,desc],i)=><article className="audience-card" key={name}><span className="audience-number">0{i+1}</span><h3>{name}</h3><p>{desc}</p></article>)}</div>
+    </div></section>
+
+    <section className="section section-soft"><div className="container split">
+      <ProductShot title="Dossiers scolaires" subtitle="Exemple illustratif d'un espace de gestion"/>
+      <div><span className="kicker">Accompagnement</span><h2>Découvrez le logiciel avec votre propre contexte.</h2><p className="muted">Chaque établissement a son organisation, ses niveaux et ses procédures. Une démonstration permet de parcourir les modules pertinents et de discuter du déploiement.</p>
+        <div className="check-list"><div className="check-item"><span className="check-icon"><Sparkles size={13}/></span>Présentation guidée des modules</div><div className="check-item"><span className="check-icon"><Smartphone size={13}/></span>Échange sur vos usages et votre organisation</div><div className="check-item"><span className="check-icon"><ShieldCheck size={13}/></span>Discussion sur l'installation et l'accompagnement</div></div>
+        <Link href="/demo" className="btn btn-primary" style={{marginTop:28}}>Planifier une démonstration <ArrowUpRight size={15}/></Link>
+      </div>
+    </div></section>
+
+    <section className="section"><div className="container"><div className="section-head"><span className="kicker">Offres & déploiement</span><h2>Une proposition adaptée à votre établissement.</h2><p>Le périmètre, les modalités d'installation et l'accompagnement sont étudiés avec vous. Les tarifs sont communiqués sur devis.</p></div>
+      <div className="pricing-grid">{[{n:"Starter",d:"Pour structurer les opérations essentielles",items:["Gestion des élèves et classes","Dossiers administratifs","Tableau de bord essentiel","Prise en main"]},{n:"Professional",d:"Pour centraliser la gestion quotidienne",items:["Modules scolaires et pédagogiques","Finances et paiements","Documents et rapports","Accompagnement renforcé"],popular:true},{n:"Enterprise",d:"Pour les organisations avec des besoins spécifiques",items:["Paramétrage adapté","Étude multi-établissements","Plan de déploiement","Accompagnement dédié"]}].map(x=><div className={"price-card"+(x.popular?" popular":"")} key={x.n}>{x.popular&&<span className="popular-tag">OFFRE COMPLÈTE</span>}<div className="price-name">{x.n}</div><p className="price-desc">{x.d}</p><div className="price-amount" style={{fontSize:27}}>Sur devis</div><div className="price-note">Selon le périmètre et l'accompagnement</div><ul className="price-list">{x.items.map(i=><li key={i}><Check size={14}/>{i}</li>)}</ul><Link href={"/demo?offre="+x.n.toLowerCase()} className={x.popular?"btn btn-primary":"btn btn-outline"} style={{width:"100%"}}>Demander une proposition <ArrowRight size={14}/></Link></div>)}</div>
+    </div></section>
+
+    <section className="section section-soft"><div className="container"><div className="cta-band"><div><h2>Et si la gestion de votre école devenait plus simple ?</h2><p>Présentez-nous votre établissement et vos priorités. Construisons une démonstration utile.</p></div><Link href="/demo" className="btn">Demander une démo <ArrowUpRight size={15}/></Link></div></div></section>
+  </>;
+}
