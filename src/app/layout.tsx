@@ -56,8 +56,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Florynx Labs",
-  url: "https://florynx-labs.vercel.app",
-  email: "hello@florynxlabs.com",
+
 };
 
 const softwareJsonLd = {
